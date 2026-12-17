@@ -4432,6 +4432,7 @@ try { exports.GifWriter = GifWriter; exports.GifReader = GifReader } catch(e) {}
   var CLUB_OPTIONS = [
     { cn: '游恋俱乐部', en: 'YL CLUB' },
     { cn: '落雪俱乐部', en: 'LX CLUB' },
+    { cn: 'EY俱乐部', en: 'EY CLUB', stamp: '小悠' }
   ];
   function clubByCn(cn) {
     for (var i = 0; i < CLUB_OPTIONS.length; i++) {
@@ -4449,6 +4450,7 @@ try { exports.GifWriter = GifWriter; exports.GifReader = GifReader } catch(e) {}
   function applyClub(idx) {
     var c = CLUB_OPTIONS[Number(idx) || 0] || CLUB_OPTIONS[0];
     state.clubCn = c.cn; state.clubEn = c.en;
+    if (c.stamp) { state.stampText = c.stamp; var si = $('#stampText'); if (si) si.value = c.stamp; }
     syncClubUI(); renderSlip(); save();
   }
   function bindClubSelect() {
@@ -4462,10 +4464,11 @@ try { exports.GifWriter = GifWriter; exports.GifReader = GifReader } catch(e) {}
       applyClub(CLUB_OPTIONS.indexOf(clubByCn(sel.value)));
     });
   }
-  var STAMP_OPTIONS = ['潇潇'];
+  var STAMP_OPTIONS = ['潇潇', '小悠'];
   /* 名字对应全拼（印章英文小标） */
   var STAMP_PINYIN = {
-    '潇潇': 'XIAOXIAO'
+    '潇潇': 'XIAOXIAO',
+    '小悠': 'XIAO YOU'
   };
   var stampAllowed = function (v) { return STAMP_OPTIONS.indexOf(String(v || '').trim()) !== -1; };
   /* 票面只显示白名单内的署名；名单外输入不显示 */
